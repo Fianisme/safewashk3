@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { toolsData } from "../data/k3Data";
 
 function ToolIcon({ type }) {
@@ -37,9 +38,86 @@ function ToolIcon({ type }) {
   }
 }
 
+function ToolCardItem({ tool, index }) {
+  const cardRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "-90px 0px -90px 0px",
+      }
+    );
+
+    if (cardRef.current) {
+      observer.observe(cardRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  const isEven = index % 2 === 0;
+  const hiddenPosition = isEven ? "-translate-x-16" : "translate-x-16";
+  const staggerDelay = isVisible
+    ? isEven
+      ? "md:delay-0"
+      : "md:delay-[250ms]"
+    : "delay-0";
+
+  return (
+    <div
+      ref={cardRef}
+      className={`transition-all duration-700 ease-out ${staggerDelay} ${
+        isVisible ? "translate-x-0 opacity-100" : `${hiddenPosition} opacity-0`
+      }`}
+    >
+      <article className="h-full rounded-[28px] bg-[#F5F7F9] p-8 transition-all duration-300 hover:-translate-y-1 hover:bg-[#EBEFF3]">
+        <div className="flex items-center justify-between">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#00AA13] text-white">
+            <ToolIcon type={tool.icon} />
+          </div>
+          <span className="rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#101820]">
+            {tool.badge}
+          </span>
+        </div>
+
+        <h3 className="mt-6 text-xl font-extrabold tracking-[-0.02em]">
+          {tool.title}
+        </h3>
+        <p className="mt-2 text-sm text-[#586470]">{tool.subtitle}</p>
+
+        <ul className="mt-5 space-y-2.5">
+          {tool.points.map((point, idx) => (
+            <li key={idx} className="flex items-start gap-2.5 text-sm text-[#101820]">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#00AA13"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="mt-0.5 shrink-0"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  );
+}
+
 export default function ToolsBento() {
   return (
-    <section id="alat" className="bg-white py-24 text-[#101820]">
+    <section id="alat" className="overflow-x-hidden bg-white py-24 text-[#101820]">
       <div className="mx-auto w-[92%] max-w-[1180px]">
         <div className="max-w-2xl">
           <span className="text-xs font-extrabold tracking-widest text-[#00AA13] uppercase">
@@ -56,46 +134,8 @@ export default function ToolsBento() {
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {toolsData.map((tool) => (
-            <article
-              key={tool.id}
-              className="rounded-[28px] bg-[#F5F7F9] p-8 transition-all hover:-translate-y-1 hover:bg-[#EBEFF3]"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#00AA13] text-white">
-                  <ToolIcon type={tool.icon} />
-                </div>
-                <span className="rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#101820]">
-                  {tool.badge}
-                </span>
-              </div>
-
-              <h3 className="mt-6 text-xl font-extrabold tracking-[-0.02em]">
-                {tool.title}
-              </h3>
-              <p className="mt-2 text-sm text-[#586470]">{tool.subtitle}</p>
-
-              <ul className="mt-5 space-y-2.5">
-                {tool.points.map((point, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm text-[#101820]">
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#00AA13"
-                      strokeWidth="2.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="mt-0.5 shrink-0"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+          {toolsData.map((tool, index) => (
+            <ToolCardItem key={tool.id} tool={tool} index={index} />
           ))}
         </div>
       </div>
