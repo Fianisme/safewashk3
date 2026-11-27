@@ -34,7 +34,7 @@ export default function App() {
           <QuizSection />
         </main>
         <Footer />
-        {/* {showWatermark && <WmOverlay />} */}
+        {showWatermark && <WmOverlay />}
       </div>
     </ReactLenis>
   );
