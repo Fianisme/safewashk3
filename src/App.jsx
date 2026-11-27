@@ -1,3 +1,6 @@
+import { ReactLenis } from "lenis/react";
+import "lenis/dist/lenis.css";
+
 import Hero from "./components/Hero";
 import SopCarousel from "./components/SopCarousel";
 import ToolsBento from "./components/ToolsBento";
@@ -12,18 +15,27 @@ const showWatermark = import.meta.env.VITE_SHOW_WATERMARK !== "false";
 
 export default function App() {
   return (
-    <div className="min-h-screen scroll-smooth font-sans antialiased">
-      <Hero />
-      <main>
-        <SopCarousel />
-        <ToolsBento />
-        <HazardSection />
-        <ApdSection />
-        <ChecklistSection />
-        <QuizSection />
-      </main>
-      <Footer />
-      {showWatermark && <WmOverlay />}
-    </div>
+    <ReactLenis
+      root
+      options={{
+        lerp: 0.1,
+        smoothWheel: true,
+        anchors: true,
+      }}
+    >
+      <div className="min-h-screen font-sans antialiased">
+        <Hero />
+        <main>
+          <SopCarousel />
+          <ToolsBento />
+          <HazardSection />
+          <ApdSection />
+          <ChecklistSection />
+          <QuizSection />
+        </main>
+        <Footer />
+        {/* {showWatermark && <WmOverlay />} */}
+      </div>
+    </ReactLenis>
   );
 }
