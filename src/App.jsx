@@ -36,7 +36,7 @@ export default function App() {
         </main>
         <Footer />
         <OnboardingTour />
-        {{showWatermark && <WmOverlay />}
+        {showWatermark && <WmOverlay />}
       </div>
     </ReactLenis>
   );
