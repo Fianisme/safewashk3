@@ -10,6 +10,7 @@ import ChecklistSection from "./components/ChecklistSection";
 import QuizSection from "./components/QuizSection";
 import Footer from "./components/Footer";
 import WmOverlay from "./components/wmoverlay";
+import OnboardingTour from "./components/OnboardingTour";
 
 const showWatermark = import.meta.env.VITE_SHOW_WATERMARK !== "false";
 
@@ -34,7 +35,8 @@ export default function App() {
           <QuizSection />
         </main>
         <Footer />
-        {showWatermark && <WmOverlay />}
+        <OnboardingTour />
+        {/* {showWatermark && <WmOverlay />} */}
       </div>
     </ReactLenis>
   );
