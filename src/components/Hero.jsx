@@ -26,7 +26,6 @@ export default function Hero() {
                 key={item.id}
                 src={item.logoUrl}
                 alt={item.name}
-                title={item.name}
                 className="h-12 w-12 rounded-2xl bg-white object-contain p-1.5 shadow-md transition-transform duration-200 hover:scale-105 sm:h-14 sm:w-14"
               />
             ))}
@@ -47,6 +46,7 @@ export default function Hero() {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4 md:justify-start">
             <a
               href="#sop"
+              data-tour="start"
               className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#00AA13] px-7 py-4 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#008F10]"
             >
               <span>Pelajari SOP Kerja</span>

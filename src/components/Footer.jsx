@@ -22,7 +22,6 @@ export default function Footer() {
                 {institutionLogos.map((item) => (
                   <div
                     key={item.id}
-                    title={item.name}
                     className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white p-1.5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 sm:h-12 sm:w-12"
                   >
                     <img
